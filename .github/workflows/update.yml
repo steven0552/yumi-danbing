@@ -1,0 +1,116 @@
+# 定時掃描並更新網站。不需要任何金鑰或 secret。
+#   main 分支：程式。deploy 分支：網站＋最新資料，由這裡自動產生，Cloudflare Pages 部署它的 public/。
+# 改 cron 時，scanner/build_site.py 的 SCAN_EVERY_HOURS／SCAN_MINUTE 與
+# scanner/build_site_tw.py 的 SCAN_SLOTS_UTC 要一起改（網站的「下次掃描」用它們計算）。
+name: Update site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "scanner/publish.py", "scripts/publish.sh", ".github/workflows/update.yml"]
+  schedule:
+    - cron: "7 */4 * * *"    # 加密貨幣：每 4 小時
+    - cron: "32 0 * * 1-5"   # 台股：台北 08:32
+    - cron: "2 6 * * 1-5"    # 台股：台北 14:02
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "要掃描的市場"
+        type: choice
+        options: [crypto, tw]
+        default: crypto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-${{ github.event_name == 'push' && 'site' || inputs.market || (github.event.schedule == '7 */4 * * *' && 'crypto' || 'tw') }}
+  cancel-in-progress: false
+
+env:
+  MARKET: ${{ github.event_name == 'push' && 'site' || inputs.market || (github.event.schedule == '7 */4 * * *' && 'crypto' || 'tw') }}
+
+jobs:
+  scan:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}   # 選填：台股 Excel 裡「看圖」連結用的網址
+    defaults:
+      run:
+        working-directory: scanner
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scanner/requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      # 抓取失敗率超過 20% 會以錯誤結束，後面都不執行，網站保留上一份資料。
+      - name: Scan
+        run: python build_site.py --market "$MARKET" --scheduled
+
+      # deploy 分支存在卻讀不到時直接失敗，避免用空的紀錄蓋掉歷史。
+      - name: Restore tracker
+        run: |
+          set -euo pipefail
+          if [ "$MARKET" = tw ]; then f=tp_tracker_tw.json; else f=tp_tracker.json; fi
+          heads=$(git ls-remote --heads origin deploy)
+          if [ -n "$heads" ]; then
+            git fetch --depth=1 origin deploy
+            git show "FETCH_HEAD:tracker/$f" > "$f"
+          else
+            tar -xzOf ../seed/data.tar.gz "tracker/$f" > "$f"
+          fi
+
+      - name: Update track record
+        run: |
+          if [ "$MARKET" = tw ]; then
+            python update_track.py --scan site/data/tw/scan.json --tracker tp_tracker_tw.json
+          else
+            python update_track.py --scan site/data/scan.json --tracker tp_tracker.json
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: result
+          path: |
+            scanner/site/
+            scanner/tp_tracker*.json
+          retention-days: 3
+          if-no-files-found: error
+
+  publish:
+    needs: scan
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.scan.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:   # 都寫同一個分支，所以要排隊
+      group: publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main   # 掃描期間若更新過網站，用最新的
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - uses: actions/download-artifact@v8
+        if: github.event_name != 'push'
+        with:
+          name: result
+          path: ${{ runner.temp }}/result
+
+      - run: |
+          if [ "$MARKET" = site ]; then bash scripts/publish.sh
+          else bash scripts/publish.sh "$MARKET" "$RUNNER_TEMP/result"; fi

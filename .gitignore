@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.wrangler/
+.env
+~$*
+# 掃描產物：由 GitHub Actions 放到 deploy 分支，不進 main
+site/data/
+scanner/site/
+scanner/tp_tracker*.json

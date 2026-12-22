@@ -1,0 +1,71 @@
+/* Export sheet. Keep both title and action in view on short phone screens. */
+html:has(#export-dialog[open]) { overflow:hidden; }
+#export-dialog {
+  --pad:clamp(15px,4.5vw,26px);
+  width:min(510px,calc(100vw - 24px)); max-width:none;
+  max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px);
+  padding:0; margin:auto; border-radius:20px; overflow:hidden;
+  color:var(--text); background:var(--bg); border:1px solid var(--line-strong);
+  font:15px/1.55 var(--font); box-shadow:0 18px 55px var(--shadow);
+}
+#export-dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+#export-dialog::backdrop { background:var(--scrim); }
+#export-dialog :is(.ex-head,.ex-foot) {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px var(--pad);
+}
+#export-dialog .ex-head { border-bottom:1px solid var(--line); }
+#export-dialog .ex-foot { border-top:1px solid var(--line); padding-block:16px; }
+#export-title { font-size:21px; outline:0; }
+#export-dialog :is(button,input,select,label) { cursor:pointer; }
+#export-close {
+  width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
+  color:var(--muted); font:24px/1 var(--font); background:var(--surface);
+}
+#export-close:hover { color:var(--accent); background:var(--accent-wash); }
+#export-dialog .ex-body {
+  min-width:0; overflow-y:auto; overscroll-behavior:contain;
+  padding:16px var(--pad); scroll-padding-block:8px;
+}
+#export-dialog fieldset { padding:0; border:0; margin:18px 0 0; min-width:0; }
+#export-dialog legend, #export-dialog label[for=export-range] {
+  display:block; font-weight:650; padding:0; margin:0 0 7px;
+}
+#export-dialog :is(select,textarea) {
+  border:1px solid var(--line-strong); background:var(--bg); width:100%;
+  font:16px/1.5 var(--font); min-height:46px; padding:8px 10px; border-radius:10px; color:var(--text);
+}
+#export-dialog :is(.ex-formats,.ex-columns) {
+  display:grid; gap:6px; grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#export-dialog fieldset label {
+  display:flex; align-items:center; gap:8px; min-height:44px; padding:6px 9px;
+  background:var(--surface); border:1px solid transparent; border-radius:10px;
+}
+#export-dialog input { flex:none; width:17px; height:17px; margin:0; accent-color:var(--accent); }
+#export-dialog .ex-formats label { justify-content:center; border-color:var(--line); background:var(--bg); }
+#export-dialog .ex-formats label:has(:checked) {
+  background:var(--accent-wash); border-color:var(--accent); color:var(--accent); font-weight:650;
+}
+#export-dialog fieldset label:hover { border-color:var(--line-strong); }
+#export-dialog :is(#export-tip,#export-private) { margin-top:8px; font-size:13px; color:var(--muted); }
+#export-dialog #export-private { color:var(--warn-text); }
+#export-manual { display:block; height:100px; margin-top:12px; white-space:pre; }
+#export-status { color:var(--muted); font-size:14px; }
+#export-run {
+  flex:none; font-weight:650; background:var(--accent); color:var(--bg); padding:9px 20px;
+  border:0; min-height:46px; border-radius:11px;
+}
+#export-run:hover:enabled { filter:brightness(0.93); }
+#export-run:disabled { opacity:0.5; cursor:not-allowed; }
+@media (max-width:440px) {
+  #export-dialog { font-size:14px; }
+  #export-dialog .ex-columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #export-dialog .ex-formats label { gap:4px; padding-inline:2px; font-size:clamp(13px,3.7vw,14px); }
+  #export-dialog .ex-formats input { width:15px; height:15px; }
+  #export-run { padding-inline:14px; }
+}
+@media (max-height:700px) {
+  #export-dialog :is(.ex-head,.ex-foot) { padding-block:6px; }
+  #export-dialog fieldset { margin-top:12px; }
+}
