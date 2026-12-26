@@ -1,0 +1,96 @@
+/* 我的自選 shares the scanner's colour and theme tokens. */
+body:has(#follow-dialog[open]) { overflow: hidden; }
+#follow-dialog {
+  width: min(592px, calc(100vw - 28px)); max-width: none;
+  max-height: min(88dvh, 850px); padding: 0; overflow: hidden;
+  color: var(--text); background: var(--bg); border: 1px solid var(--line-strong);
+  border-radius: 20px; box-shadow: 0 15px 55px var(--shadow); font: inherit;
+  overflow-wrap: anywhere;
+}
+#follow-dialog[open] { display: flex; flex-direction: column; }
+#follow-dialog::backdrop { background: var(--scrim); }
+#follow-dialog .yf-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px;
+}
+#follow-dialog header { padding: 14px 20px; border-bottom: 1px solid var(--line); }
+#follow-dialog h2 { font-size: 21px; letter-spacing: .035em; }
+#follow-dialog h3 { font-size: 18px; }
+#follow-main, #follow-form {
+  padding: 18px 20px 22px; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+}
+#follow-dialog button, #follow-dialog select {
+  min-height: 42px; padding: 7px 12px; border-radius: 11px; font: inherit; font-weight: 600;
+  background: var(--bg); border: 1px solid var(--line-strong); color: var(--muted);
+  max-width: 100%; cursor: pointer; line-height: 1.35;
+}
+#follow-dialog button:hover, #follow-dialog select:hover {
+  background: var(--accent-wash); color: var(--accent); border-color: var(--accent-soft);
+}
+#follow-dialog #follow-close {
+  width: 42px; padding: 0; background: var(--surface); border-color: transparent; border-radius: 50%;
+  font-size: 24px; line-height: 1; font-weight: 400;
+}
+#follow-dialog .yf-nav {
+  display: grid; grid-template-columns: 1fr 1.5fr 1.15fr; gap: 3px;
+  background: var(--surface); padding: 4px; border-radius: 14px;
+}
+#follow-dialog .yf-nav button { background: transparent; border: none; padding: 6px 3px; }
+#follow-dialog .yf-nav button[aria-pressed=true] {
+  color: var(--accent); background: var(--bg); box-shadow: 0 1px 5px var(--shadow);
+}
+#follow-dialog .yf-meta, #follow-dialog .yf-msg {
+  color: var(--muted); font-size: 13px; line-height: 1.65;
+}
+#follow-dialog .yf-msg { margin: 10px 0; }
+#follow-hint { margin-top: 12px; }
+#follow-dialog .yf-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#follow-dialog .yf-filters > * { margin-top: 10px; }
+#follow-dialog #follow-export, #follow-dialog #follow-read-all { margin-left: auto; color: var(--accent); }
+#follow-dialog #follow-new[aria-pressed=true], #follow-dialog #follow-scope {
+  background: var(--accent-wash); border-color: var(--accent-soft); color: var(--accent);
+}
+#follow-body { display: grid; gap: 12px; margin-top: 14px; }
+#follow-dialog .yf-card {
+  padding: 10px 16px 12px; border: 1px solid var(--line); border-radius: 15px; min-width: 0;
+  background: var(--bg);
+}
+#follow-dialog .yf-new { border-left: 4px solid var(--accent); background: var(--accent-wash); }
+#follow-dialog .yf-card > strong { display: block; margin: 6px 0; font-size: 15px; }
+#follow-dialog .yf-title {
+  border: 0; font-size: 18px; text-align: left; padding: 5px 0;
+  font-weight: 720; background: transparent; color: var(--text);
+}
+#follow-dialog .yf-title:hover { color: var(--accent); }
+#follow-dialog .yf-badge {
+  color: var(--ok-text); background: var(--ok-wash); border-color: transparent; font-size: 13px;
+}
+#follow-dialog .yf-tools { margin-top: 12px; }
+#follow-dialog .yf-quiet { border: 0; padding: 6px; font-weight: 500; background: transparent; }
+#follow-dialog .yf-case {
+  display: flex; flex-wrap: wrap; gap: 5px; width: 100%; align-items: center; justify-content: space-between;
+  text-align: left; background: var(--surface); border-color: transparent; font-weight: 500;
+  min-height: 45px; margin: 6px 0 0; padding: 9px 10px;
+}
+#follow-dialog .yf-case strong { color: var(--accent); }
+#follow-dialog .yf-note { margin: 12px 0; padding-left: 10px; white-space: pre-wrap; border-left: 3px solid var(--line-strong); }
+#follow-dialog .yf-empty { padding: 23px 18px; border-radius: 14px; background: var(--surface); color: var(--muted); }
+#follow-form label { display: block; font-weight: 700; margin-top: 14px; }
+#follow-form input, #follow-form textarea {
+  display: block; width: 100%; margin-top: 5px; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--line-strong); color: var(--text); background: var(--surface);
+  font: inherit; font-size: 16px; resize: vertical;
+}
+#follow-form .yf-meta { margin: 8px 0 16px; }
+#follow-form #follow-save { min-width: 108px; color: var(--bg); background: var(--accent); border-color: var(--accent); }
+#follow-warning { padding: 10px 16px; background: var(--surface); color: var(--warn-text); }
+@media (max-width: 540px) {
+  #follow-dialog {
+    width: 100%; margin: auto 0 0; max-height: 92dvh; border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #follow-dialog header { padding: 10px 15px; }
+  #follow-main, #follow-form { padding: 12px 14px 18px; }
+  #follow-dialog button, #follow-dialog select { min-height: 44px; }
+  #follow-dialog .yf-nav button { font-size: 13px; }
+  #follow-dialog .yf-card { padding-inline: 12px; }
+}
