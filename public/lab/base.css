@@ -1,0 +1,123 @@
+/* 驗算實驗室、金融知識教室共用：色票、版頭、按鈕。色票沿用網站 site/css/site.css（D47 蛋餅配色）。 */
+:root {
+  --bg: #FFFBF3;
+  --surface: #FAF2E4;
+  --card: #FFFFFF;
+  --text: #2B1E12;
+  --muted: #6B5640;
+  --faint: #756047;
+  --line: #EBDDC6;
+  --line-strong: #D6C4A6;
+  --grid: #F5ECDC;
+  --accent: #A85A08;
+  --accent-wash: rgba(168, 90, 8, 0.09);
+  --corn: #F7C548;
+  --corn-wash: rgba(247, 197, 72, 0.22);
+  --up: #089981;
+  --ok-text: #067A66;
+  --ok-wash: rgba(8, 153, 129, 0.10);
+  --down: #F23645;
+  --down-text: #CC2F3C;
+  --down-wash: rgba(242, 54, 69, 0.09);
+  --warn-text: #B54708;
+  --warn-wash: rgba(255, 152, 0, 0.12);
+  --tp: #089981;
+  --tp2: #22AB94;
+  --stop: #8F7B63;
+  --calc: #2F6FB0;
+  --calc-wash: rgba(47, 111, 176, 0.09);
+  --shadow: rgba(43, 30, 18, 0.10);
+  --font: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --topbar-h: 65px;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --bg: #1A1410;
+  --surface: #241C16;
+  --card: #201913;
+  --text: #F3E9D8;
+  --muted: #BCA98E;
+  --faint: #B7A083;
+  --line: #3A2E24;
+  --line-strong: #54443A;
+  --grid: #2A211A;
+  --accent: #F5B83D;
+  --accent-wash: rgba(245, 184, 61, 0.14);
+  --corn-wash: rgba(247, 197, 72, 0.14);
+  --ok-text: #26A69A;
+  --ok-wash: rgba(38, 166, 154, 0.14);
+  --down-text: #F7525F;
+  --down-wash: rgba(242, 54, 69, 0.16);
+  --warn-text: #FFA726;
+  --warn-wash: rgba(255, 167, 38, 0.12);
+  --stop: #9A8873;
+  --calc: #7DB3EA;
+  --calc-wash: rgba(125, 179, 234, 0.12);
+  --shadow: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-padding-top: calc(var(--topbar-h) + 16px); }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.3; margin: 0; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 20px;
+  padding: 10px clamp(16px, 4vw, 40px);
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; flex: none; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-right: auto; }
+.nav a { display: grid; place-items: center; min-height: 44px; padding: 6px 16px; border-radius: 12px; color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+.nav a:hover { background: var(--surface); color: var(--text); }
+.nav a[aria-current="page"] { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+
+.theme-btn {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; margin-left: auto;
+  border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer;
+  display: grid; place-items: center;
+}
+.theme-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-btn:hover { border-color: var(--line-strong); }
+.theme-btn .i-sun { display: none; }
+html[data-theme="dark"] .theme-btn .i-sun { display: block; }
+html[data-theme="dark"] .theme-btn .i-moon { display: none; }
+
+.btn {
+  font: inherit; font-size: 14px; font-weight: 600;
+  min-height: 44px; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--bg);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn--ghost { background: transparent; color: var(--accent); border-color: var(--line-strong); }
+.btn--ghost:hover { background: var(--accent-wash); filter: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.foot { padding: 28px clamp(16px, 4vw, 40px) 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+.foot p { margin: 4px 0; }
+
+@media (max-width: 700px) {
+  :root { --topbar-h: 109px; }
+  .topbar { flex-wrap: wrap; gap: 4px; padding: 8px 16px; }
+  .nav { order: 3; width: 100%; gap: 4px; }
+  .nav a { flex: 1 1 auto; font-size: 14px; padding-inline: 6px; }
+}
+@media print {
+  .topbar { position: static; }
+  .nav, .theme-btn { display: none; }
+}

@@ -1,0 +1,104 @@
+/* Local paste comparison. The lab form and the spreadsheet stay untouched. */
+#diff-open { display:inline-flex; align-items:center; gap:6px; margin-left:auto; }
+#diff-again { display:block; margin:14px auto 0; }
+@media (max-width:620px) {
+  .tools .dl-long { display:none; }
+  .tools { gap:6px; }
+  #diff-open, #lab-download { padding-inline:9px; font-size:13px; }
+  .tools .switch { font-size:13px; gap:5px; }
+}
+@media (max-width:360px) {
+  #diff-open svg { display:none; }
+  #diff-open, #lab-download { padding-inline:6px; }
+}
+html:has(#diff-dialog[open]) { overflow:hidden; }
+#diff-dialog {
+  width:min(570px, calc(100vw - 24px)); max-width:none; margin:auto;
+  max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px);
+  padding:0; background:var(--card); border:1px solid var(--line-strong);
+  border-radius:22px; box-shadow:0 20px 60px #27160930; color:var(--text);
+  overscroll-behavior:contain; font-size:15px; line-height:1.55;
+  --pad:clamp(16px,4vw,26px); scroll-padding-top:90px;
+}
+#diff-dialog::backdrop { background:rgba(36,23,11,.52); }
+#diff-dialog [hidden] { display:none; }
+#diff-dialog p { margin:0; }
+#diff-dialog button { cursor:pointer; }
+#diff-dialog .diff-head, #diff-dialog .diff-row, #diff-dialog .diff-label, #diff-dialog .diff-actions {
+  display:flex; align-items:center; gap:8px; justify-content:space-between; flex-wrap:wrap;
+}
+#diff-dialog .diff-head {
+  position:sticky; top:0; z-index:1; background:var(--bg); border-bottom:1px solid var(--line);
+  padding:14px var(--pad); flex-wrap:nowrap;
+}
+#diff-dialog h2 { font-size:22px; margin-top:2px; }
+#diff-case { font-size:13px; font-weight:600; color:var(--accent); }
+#diff-close { display:grid; place-items:center; flex:none; width:44px; height:44px; border:1px solid var(--line);
+  border-radius:50%; background:var(--card); color:var(--muted); font:24px/1 var(--font); }
+#diff-close:hover { color:var(--accent); background:var(--accent-wash); }
+.diff-body { padding:16px var(--pad) 22px; }
+#diff-dialog #diff-policy { color:var(--ok-text); display:flex; align-items:center; gap:6px; margin-bottom:16px; font-size:14px; }
+#diff-policy svg { flex:none; }
+#diff-dialog label { font-weight:600; }
+#diff-range,#diff-input {
+  display:block; width:100%; max-width:100%; background:var(--bg); color:var(--text);
+  font:16px/1.5 var(--font); border-radius:10px; border:1px solid var(--line-strong);
+}
+#diff-range { padding:9px; min-height:46px; margin:8px 0; }
+#diff-dialog .diff-note { color:var(--muted); font-size:14px; }
+.diff-label { margin-top:10px; }
+.diff-label label { margin-right:auto; }
+.diff-link { font:600 14px var(--font); padding:5px 4px; border:0; background:none; min-height:44px; color:var(--accent); }
+.diff-link:hover { text-decoration:underline; text-underline-offset:4px; }
+#diff-input { padding:10px 12px; resize:vertical; font-family:var(--mono),var(--font);
+  line-height:24px; height:136px; min-height:94px; white-space:pre; }
+#diff-input::placeholder { font:14px/24px var(--font); color:var(--muted); }
+#diff-input[aria-invalid=true] { border-color:var(--down-text); }
+#diff-dialog #diff-error { color:var(--down-text); font-size:14px; margin-top:6px; }
+.diff-actions { margin-top:12px; }
+#diff-count { font-size:14px; color:var(--muted); }
+#diff-run { padding-inline:24px; }
+#diff-output { margin-top:18px; border-top:1px solid var(--line); padding-top:16px; }
+#diff-status { color:var(--warn-text); font-size:17px; margin-bottom:10px; }
+#diff-status.diff-pass { color:var(--ok-text); }
+#diff-status:focus { outline:none; }
+.diff-focus { padding:14px; border:1px solid var(--line); background:var(--bg); border-radius:14px; }
+.diff-tag { background:var(--corn-wash); color:var(--warn-text); padding:3px 9px; border-radius:8px; font-size:13px; font-weight:600; }
+.diff-vals { display:grid; grid-template-columns:1fr 1fr; margin-block:14px; gap:8px; }
+.diff-vals > div { min-width:0; border-left:3px solid var(--line-strong); padding-left:10px; }
+.diff-vals > div + div { border-color:var(--up); }
+#diff-dialog small { display:block; font-size:13px; color:var(--muted); }
+.diff-vals strong { display:block; font:600 clamp(16px,4vw,20px)/1.6 var(--mono),var(--font); overflow-wrap:anywhere; }
+#diff-dialog .diff-focus p { font-size:14px; color:var(--muted); margin-bottom:12px; }
+.diff-focus .btn { flex:1 1 auto; padding-inline:8px; }
+.diff-focus > small { margin-top:8px; }
+#diff-breakdown summary { cursor:pointer; font-size:14px; font-weight:600; padding:14px 0 8px; color:var(--accent); min-height:44px; }
+#diff-breakdown ol { padding:0; margin:0; list-style:none; }
+#diff-breakdown li { padding:10px; font-size:14px; border-bottom:1px solid var(--line); }
+#diff-breakdown li span { font-size:13px; color:var(--ok-text); }
+#diff-breakdown li.diff-flag { background:var(--warn-wash); }
+#diff-breakdown li.diff-flag span { color:var(--warn-text); }
+#diff-breakdown .diff-values { font-size:13px; color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (max-width:600px) {
+  #diff-dialog { border-radius:17px; }
+  #diff-dialog .diff-head { padding-block:10px; }
+  #diff-dialog h2 { font-size:20px; }
+  #diff-input { height:112px; }
+  .diff-focus { padding:12px; }
+  .diff-focus .btn { font-size:13px; }
+}
+@media print { #diff-dialog, #diff-open, #diff-again { display:none; } }
+
+@media (max-height:900px) {
+  /* Once the range is selected, make room for the first mismatch on a phone. */
+  #diff-dialog:has(#diff-output:not([hidden])) :is(#diff-hint,#diff-policy) { display:none; }
+  #diff-dialog:has(#diff-output:not([hidden])) .diff-label { margin-top:0; }
+}
+@media (max-height:780px) {
+  #diff-dialog:has(#diff-output:not([hidden])) .diff-body { padding-block:10px; }
+  #diff-dialog:has(#diff-output:not([hidden])) label[for=diff-range] {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  #diff-range { margin-top:3px; }
+  #diff-output { margin-top:12px; padding-top:12px; }
+}
